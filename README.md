@@ -2,7 +2,6 @@
 
 <img  height="250" alt="image logo" src="https://github.com/user-attachments/assets/e5d199c0-2163-419f-bdfd-15624a722df6" />
 
-
 # UUID.zig
 
 <a href="https://muhammad-fiaz.github.io/uuid.zig/"><img src="https://img.shields.io/badge/docs-muhammad--fiaz.github.io-blue" alt="Documentation"></a>
@@ -15,9 +14,8 @@
 <a href="https://github.com/muhammad-fiaz/uuid.zig/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/uuid.zig/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/uuid.zig/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/uuid.zig?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/muhammad-fiaz/uuid.zig/"><img src="https://hits.sh/muhammad-fiaz/uuid.zig.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>A production-ready, high-performance UUID library for Zig.</em></p>
 
@@ -143,10 +141,10 @@ Add the dependency to your `build.zig.zon` file.
 
 ```zig
 .dependencies = .{
-    .uuid = .{
-        .url = "https://github.com/muhammad-fiaz/uuid.zig/archive/refs/tags/0.0.2.tar.gz",
-        .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
-    },
+ .uuid = .{
+ .url = "https://github.com/muhammad-fiaz/uuid.zig/archive/refs/tags/0.0.2.tar.gz",
+ .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
+ },
 },
 ```
 
@@ -154,10 +152,10 @@ For Zig 0.16.0, use:
 
 ```zig
 .dependencies = .{
-    .uuid = .{
-        .url = "https://github.com/muhammad-fiaz/uuid.zig/archive/refs/tags/0.0.1.tar.gz",
-        .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
-    },
+ .uuid = .{
+ .url = "https://github.com/muhammad-fiaz/uuid.zig/archive/refs/tags/0.0.1.tar.gz",
+ .hash = "...", // Run `zig fetch --save <url>` to generate the hash.
+ },
 },
 ```
 
@@ -175,9 +173,9 @@ To use a local checkout from another project, add a path dependency to your `bui
 
 ```zig
 .dependencies = .{
-    .uuid = .{
-        .path = "../uuid.zig",
-    },
+ .uuid = .{
+ .path = "../uuid.zig",
+ },
 },
 ```
 
@@ -187,8 +185,8 @@ After adding the dependency, import the module in your `build.zig`:
 
 ```zig
 const uuid_dep = b.dependency("uuid", .{
-    .target = target,
-    .optimize = optimize,
+ .target = target,
+ .optimize = optimize,
 });
 exe.root_module.addImport("uuid", uuid_dep.module("uuid"));
 ```
@@ -200,26 +198,26 @@ const std = @import("std");
 const uuid = @import("uuid");
 
 pub fn main() !void {
-    var gpa: std.heap.DebugAllocator(.{}) = .init;
-    defer _ = gpa.deinit();
-    const allocator = gpa.allocator();
+ var gpa: std.heap.DebugAllocator(.{}) = .init;
+ defer _ = gpa.deinit();
+ const allocator = gpa.allocator();
 
-    var threaded: std.Io.Threaded = .init(allocator, .{});
-    defer threaded.deinit();
-    const io = threaded.io();
+ var threaded: std.Io.Threaded = .init(allocator, .{});
+ defer threaded.deinit();
+ const io = threaded.io();
 
-    // Generate v4 UUID
-    const id = try uuid.UUID.v4(io);
-    var buf: [36]u8 = undefined;
-    std.debug.print("UUID: {s}\n", .{id.encode(&buf)});
+ // Generate v4 UUID
+ const id = try uuid.UUID.v4(io);
+ var buf: [36]u8 = undefined;
+ std.debug.print("UUID: {s}\n", .{id.encode(&buf)});
 
-    // Parse UUID
-    const parsed = try uuid.parse("550e8400-e29b-41d4-a716-446655440000");
+ // Parse UUID
+ const parsed = try uuid.parse("550e8400-e29b-41d4-a716-446655440000");
 
-    // Compare
-    if (id.eql(parsed)) {
-        std.debug.print("Equal!\n", .{});
-    }
+ // Compare
+ if (id.eql(parsed)) {
+ std.debug.print("Equal!\n", .{});
+ }
 }
 ```
 
@@ -277,7 +275,7 @@ defer allocator.free(delimited);
 
 ```zig
 if (uuid.isValid("550e8400-e29b-41d4-a716-446655440000")) {
-    // Valid UUID format
+ // Valid UUID format
 }
 ```
 
@@ -447,3 +445,7 @@ Contributions are welcome! Please:
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
